@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and settings",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "targetLanguage": { "type": "string" },
+        "autoSummarize": { "type": "boolean" },
+        "showFeedText": { "type": "boolean" },
+        "llmProvider": { "type": "string" },
+        "llmConfigs": { "type": "string", "description": "JSON stringified configs" },
+        "customProviders": { "type": "string", "description": "JSON stringified custom providers" }
+      }
+    },
+    "Source": {
+      "title": "Source",
+      "description": "RSS Feed Source",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "url": { "type": "string" },
+        "categoryId": { "type": "string" }
+      },
+      "required": ["id", "name", "url", "categoryId"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Feed Category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Bookmarked Article",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "link": { "type": "string" },
+        "content": { "type": "string" },
+        "contentSnippet": { "type": "string" },
+        "pubDate": { "type": "string" },
+        "sourceId": { "type": "string" },
+        "author": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "isBookmarked": { "type": "boolean" }
+      },
+      "required": ["id", "title", "link", "pubDate", "sourceId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User settings"
+    },
+    "/users/{userId}/sources/{sourceId}": {
+      "schema": { "$ref": "#/entities/Source" },
+      "description": "User's RSS sources"
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "User's categories"
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "User's bookmarked articles"
+    }
+  }
+}

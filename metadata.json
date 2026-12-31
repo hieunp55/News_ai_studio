@@ -1,0 +1,8 @@
+{
+  "name": "LinguistNews",
+  "description": "A personalized news reader with context-aware translation, offline support, and AI-driven recommendations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
